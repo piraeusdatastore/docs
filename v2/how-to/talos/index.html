@@ -2734,6 +2734,13 @@ drbd<span class="w"> </span><span class="m">643072</span><span class="w"> </span
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>talosctl<span class="w"> </span>-n<span class="w"> </span>&lt;NODE_IP&gt;<span class="w"> </span><span class="nb">read</span><span class="w"> </span>/sys/module/drbd/parameters/usermode_helper
 disabled
 </code></pre></div></p>
+<p>If <a href="../drbd-tls/">TLS is enabled for DRBD replication</a>, it is also necessary to load the <code>tls</code> kernel module for the kernel TLS offload to function:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">machine</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">kernel</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">modules</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tls</span>
+</code></pre></div>
+<p>This module is included Talos by default and does not require an additional extension to enable.</p>
 <h2 id="configure-the-drbd-module-loader">Configure the DRBD Module Loader<a class="headerlink" href="#configure-the-drbd-module-loader" title="Permanent link">&para;</a></h2>
 <p>To change the DRBD Module Loader, so that it uses the modules provided by system extension, apply the following
 <code>ConfigMap</code> and <code>LinstorSatelliteConfiguration</code>:</p>
